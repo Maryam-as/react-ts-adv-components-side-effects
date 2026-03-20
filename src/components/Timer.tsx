@@ -23,7 +23,13 @@ export default function Timer({ name, duration }: TimerProps) {
 
     if (isRunning) {
       timer = setInterval(() => {
-        setRemainingTime((prevRemainingTime) => prevRemainingTime - 50);
+        setRemainingTime((prevRemainingTime) => {
+          if (prevRemainingTime <= 0) {
+            return prevRemainingTime;
+          }
+
+          return prevRemainingTime - 50;
+        });
       }, 50);
 
       // Store timer ID in interval ref so we can stop the timer from inside the if check
